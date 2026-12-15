@@ -99,10 +99,10 @@ function updateBatch(){
  warn.textContent=valid?'':s>b?'Units sold cannot exceed units purchased.':'Check the highlighted values. Use whole units and nonnegative amounts.';
  const cents=x=>Math.round(x*100);
  const net=s*(cents(p)-cents(c)-Math.round(cents(p)*r/100)-cents(h)-cents(o));
- const values=[b-s,usd.format((b-s)*cents(c)/100),usd.format(net/100),s*p?(100*net/(s*cents(p))).toFixed(1)+'%':'—'];
+ const values=[b-s,usd.format((b-s)*cents(c)/100),usd.format(net/100 || 0),s*p?(100*net/(s*cents(p))).toFixed(1)+'%':'—'];
  demo.querySelectorAll('.totals b').forEach((el,i)=>{el.textContent=valid?values[i]:'—';el.classList.toggle('loss',valid&&i>=2&&net<0)});
 }
-demo.oninput=updateBatch;demo.onreset=()=>queueMicrotask(updateBatch);demo.onsubmit=e=>e.preventDefault();
+demo.oninput=updateBatch;demo.onreset=()=>setTimeout(updateBatch,0);demo.onsubmit=e=>e.preventDefault();
 </script></section>
 <section class="block" id="experience"><h2>Experience</h2>
 <div class="row"><div><div class="job"><h3>China Merchants Bank</h3><time>Jan 2024 – Jan 2025</time></div><strong>Software Engineer</strong><ul><li>Automated recurring reporting tasks with Python, SQL, and AWS, cutting data processing time by <b>30%</b> while maintaining reporting accuracy.</li><li>Migrated employee portal pages from JSP to FreeMarker in a Java and Spring Boot application. Tested the updated pages against the original behavior and resolved issues during the migration.</li><li>Traced discrepancies in reports back to source records and worked with other teams to resolve production issues, helping maintain <b>99.9% application uptime</b>.</li></ul></div></div>
