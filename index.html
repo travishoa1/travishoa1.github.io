@@ -21,6 +21,23 @@ canvas{opacity:.5;z-index:0}
 #experience li::marker{color:var(--blue)}
 #experience b{color:var(--ink)}
 @media(max-width:700px){.job{display:block}.job time{margin:3px 0 6px}#experience .row{padding:24px 0}}
+
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:44px;border-top:1px solid var(--line);padding-top:40px}
+.shop .art{margin:0}
+#demo{background:#f3f8f8;padding:clamp(16px,3vw,34px);border-radius:16px;margin-top:24px}
+#demo[hidden]{display:none}
+#demo p{margin:8px 0 18px}
+.fields,.totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#demo label,.totals span{font-size:.92rem;font-weight:600;display:block}
+#demo input{margin-top:5px;font:inherit;font-size:1rem;display:block;width:100%;border:1px solid #b5cacb;background:white;color:var(--ink);padding:10px;border-radius:6px}
+#demo input:invalid{border-color:#bb382a}
+.totals{border-top:1px solid #ccdcda;margin-top:24px;padding-top:18px}
+.totals b{display:block;font-size:clamp(1.2rem,2vw,1.7rem);color:#006653;overflow-wrap:anywhere}
+.totals b.loss,#warn{color:#a42c19}
+#demo button,.shop button{cursor:pointer;font-family:inherit}
+.shop button{border:0}
+#demo button{background:transparent;border:0;text-decoration:underline;color:#105559;font-size:.95rem;padding:0;margin-top:18px}
+@media(max-width:800px){.shop{grid-template-columns:1fr;gap:18px}.fields,.totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 </style></head>
 <body id="home"><header class="wrap"><a class="logo" href="#home" aria-label="Travis Hoa home">TH<span>.</span></a><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact" class="btn dark">Contact</a></nav></header>
 <main><section class="hero"><div class="wrap"><div class="intro">
@@ -44,7 +61,49 @@ canvas{opacity:.5;z-index:0}
 <rect width="540" height="276" fill="url(#lav)"/><rect width="540" height="276" fill="url(#dots)"/>
 <g style="filter:drop-shadow(0 10px 10px #3f3a9a33)"><use href="#doc" transform="translate(111 65) rotate(-13)"/><use href="#doc" transform="translate(275 31) rotate(12)"/><use href="#doc" transform="translate(179 38) rotate(-3)"/>
 <rect x="124" y="111" width="292" height="60" rx="16" fill="#423ce2"/><g fill="none" stroke="white" stroke-width="3"><circle cx="155" cy="139" r="10"/><path d="M162 146l8 8"/></g><text x="185" y="148" font-size="19" fill="white">Search documents</text><path fill="white" d="M383 120Q385 139 402 141Q385 143 383 161Q381 143 364 141Q381 139 383 120"/></g></svg>
-<h3>Document search with AI</h3><p>I built a search tool that answers questions about PDFs and CSVs and shows the source material behind each answer.</p><div class="tech">Python · LangChain · FAISS</div><details><summary>Project details</summary><p>For this graduate project, I indexed document passages in FAISS and used LangChain to supply relevant passages to the language model. I kept source metadata with each passage so I could check the model’s answers against the original files.</p></details></article></div></section>
+<h3>Document search with AI</h3><p>I built a search tool that answers questions about PDFs and CSVs and shows the source material behind each answer.</p><div class="tech">Python · LangChain · FAISS</div><details><summary>Project details</summary><p>For this graduate project, I indexed document passages in FAISS and used LangChain to supply relevant passages to the language model. I kept source metadata with each passage so I could check the model’s answers against the original files.</p></details></article></div><article class="shop"><svg class="art" viewBox="0 0 540 276" aria-hidden="true">
+<defs><linearGradient id="mint" x2="1" y2="1"><stop stop-color="#063633"/><stop offset="1" stop-color="#087867"/></linearGradient><pattern id="mintgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a7ffe7" opacity=".24"/></pattern></defs>
+<rect width="540" height="276" fill="url(#mint)"/><rect width="540" height="276" fill="url(#mintgrid)"/>
+<g transform="translate(46 70)" fill="#adffdf"><path d="M0 29V0h7l9 14L25 0h7v29h-7V12l-9 13-9-13v17Z"/><text x="44" y="28" fill="white" font-size="34" font-weight="bold" letter-spacing="-1.6">MintedFate</text><text y="63" font-size="17">Inventory &amp; margins</text></g>
+<g transform="translate(314 51) rotate(-9 72 87)" stroke="#99ffe2" stroke-width="2"><rect x="42" y="15" width="138" height="176" rx="12" fill="#087461" transform="rotate(21 111 103)"/><rect x="22" y="6" width="138" height="176" rx="12" fill="#0fa48a" transform="rotate(10 91 94)"/><rect width="138" height="176" rx="12" fill="#d2ffed"/><rect x="11" y="11" width="116" height="154" rx="7" stroke="#50cda9" fill="none"/><g fill="#087562" stroke="none"><rect x="30" y="88" width="18" height="42" rx="3"/><rect x="60" y="67" width="18" height="63" rx="3"/><rect x="90" y="42" width="18" height="88" rx="3"/></g></g></svg>
+<div><h3>MintedFate · eBay inventory tracker</h3>
+<p>I built a tracker for my sports card shop to see how many boxes I have left, how much money is tied up in stock, and what I earn on each sale after fees and shipping.</p>
+<div class="tech">JavaScript · Inventory management · Profit analysis</div>
+<button class="btn" type="button" id="try" aria-controls="demo" aria-expanded="false">Try the demo</button></div></article>
+<form id="demo" hidden autocomplete="off">
+<h3>Sports card inventory</h3><p>Sample data only. Edit a batch of boxes or singles sold at the same price. Changes stay in this tab and reset when you reload.</p>
+<div class="fields">
+<label>Item<input name="item" value="Baseball blaster box" maxlength="70"></label>
+<label>Units purchased<input name="bought" type="number" min="1" max="1000000" value="20" required></label>
+<label>Units sold<input name="sold" type="number" min="0" max="20" value="12" required></label>
+<label>Cost per unit ($)<input name="cost" type="number" min="0" step=".01" value="30" required></label>
+<label>Sale price per unit ($)<input name="price" type="number" min="0" step=".01" value="50" required></label>
+<label>Fee rate (%)<input name="fee" type="number" min="0" max="100" step=".01" value="13" required></label>
+<label>Shipping per unit ($)<input name="ship" type="number" min="0" step=".01" value="5" required></label>
+<label>Other costs per unit ($)<input name="other" type="number" min="0" step=".01" value="0.50" required></label>
+</div>
+<div id="warn" role="alert"></div><div class="totals" aria-live="polite">
+<span>Units left<b></b></span><span>Stock at cost<b></b></span><span>Profit on sales<b></b></span><span>Profit margin<b></b></span></div>
+<button type="reset">Reset sample</button>
+<p>Estimated profit deducts the purchase cost of sold units, percentage fees, shipping, and other costs from sales revenue. Margin is profit divided by revenue. The sample fee rate is illustrative.</p>
+</form>
+<script>
+const demo=document.querySelector('#demo'), toggle=document.querySelector('#try'), warn=document.querySelector('#warn');
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+toggle.onclick=()=>{demo.hidden=!demo.hidden;toggle.setAttribute('aria-expanded',String(!demo.hidden));toggle.textContent=demo.hidden?'Try the demo':'Close demo';if(!demo.hidden){updateBatch();demo.scrollIntoView({block:'nearest'})}};
+function updateBatch(){
+ const f=demo.elements;
+ f.sold.max=f.bought.value;
+ const [b,s,c,p,r,h,o]=['bought','sold','cost','price','fee','ship','other'].map(k=>f[k].valueAsNumber);
+ const valid=demo.checkValidity();
+ warn.textContent=valid?'':s>b?'Units sold cannot exceed units purchased.':'Check the highlighted values. Use whole units and nonnegative amounts.';
+ const cents=x=>Math.round(x*100);
+ const net=s*(cents(p)-cents(c)-Math.round(cents(p)*r/100)-cents(h)-cents(o));
+ const values=[b-s,usd.format((b-s)*cents(c)/100),usd.format(net/100),s*p?(100*net/(s*cents(p))).toFixed(1)+'%':'—'];
+ demo.querySelectorAll('.totals b').forEach((el,i)=>{el.textContent=valid?values[i]:'—';el.classList.toggle('loss',valid&&i>=2&&net<0)});
+}
+demo.oninput=updateBatch;demo.onreset=()=>queueMicrotask(updateBatch);demo.onsubmit=e=>e.preventDefault();
+</script></section>
 <section class="block" id="experience"><h2>Experience</h2>
 <div class="row"><div><div class="job"><h3>China Merchants Bank</h3><time>Jan 2024 – Jan 2025</time></div><strong>Software Engineer</strong><ul><li>Automated recurring reporting tasks with Python, SQL, and AWS, cutting data processing time by <b>30%</b> while maintaining reporting accuracy.</li><li>Migrated employee portal pages from JSP to FreeMarker in a Java and Spring Boot application. Tested the updated pages against the original behavior and resolved issues during the migration.</li><li>Traced discrepancies in reports back to source records and worked with other teams to resolve production issues, helping maintain <b>99.9% application uptime</b>.</li></ul></div></div>
 <div class="row"><div><div class="job"><h3>Paramount Healthcare</h3><time>Jun 2021 – Aug 2023</time></div><strong>Software Engineer Co-op</strong><ul><li>Built Java backend services and AWS integrations to exchange data between healthcare applications.</li><li>Tested API responses and compared records across applications to identify where data first diverged.</li><li>Worked with developers and QA engineers to investigate integration defects, then retested affected workflows before release.</li></ul></div></div>
