@@ -8,13 +8,17 @@
 @media(max-width:700px){header{height:68px}nav{font-size:.85rem;gap:16px}nav a:nth-child(3){display:none}.dark{height:38px;padding:0 13px}.intro{width:100%;padding:48px 0 0}h1{font-size:clamp(3.45rem,15.7vw,6rem)}.intro p{margin:17px 0 22px}.actions .btn{padding:0 16px;height:46px;font-size:.9rem}.actions{gap:10px}canvas{position:relative;display:block;width:110%;height:64vw;margin:8px -5% 0}.grid{grid-template-columns:1fr;gap:42px}.block{padding:46px 0}h2{margin-bottom:26px}.row{display:block}.row time{display:block;margin-top:10px}.links{gap:15px}.art{margin-bottom:18px}}
 @media(max-width:380px){nav{gap:10px}.wrap{width:90%}.actions .btn{padding:0 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.portrait{position:absolute;left:calc(50% + min(22vw,300px));top:50%;transform:translate(-50%,-50%);width:min(30vw,385px);height:auto;aspect-ratio:1;border-radius:50%;border:7px solid white;box-shadow:0 0 0 1px #ccdaff,0 18px 45px #10318b25}
+canvas{opacity:.5}
+@media(max-width:850px){.portrait{left:76%}}
+@media(max-width:700px){.portrait{left:50%;top:auto;bottom:32vw;transform:translate(-50%,50%);width:min(54vw,280px);border-width:5px}}
 </style></head>
 <body id="home"><header class="wrap"><a class="logo" href="#home" aria-label="Travis Hoa home">TH<span>.</span></a><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact" class="btn dark">Contact</a></nav></header>
 <main><section class="hero"><div class="wrap"><div class="intro">
 <div class="loc"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10Q20 15 12 22Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>New York, NY</div>
 <h1>Travis Hoa<span>.</span></h1><div class="role">Software Engineer</div>
 <p>I build backend systems, data pipelines, and AI search tools. I’m pursuing an M.S. in Data Science at Northeastern University.</p>
-<div class="actions"><a class="btn" href="#projects">View projects</a><a class="btn outline" href="Travis-Hoa-Resume.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Résumé</a></div></div></div><canvas aria-hidden="true"></canvas></section>
+<div class="actions"><a class="btn" href="#projects">View projects</a><a class="btn outline" href="Travis-Hoa-Resume.pdf" download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Résumé</a></div></div></div><canvas aria-hidden="true"></canvas><img class="portrait" src="travis-hoa.jpg" alt="Travis Hoa" width="650" height="650" fetchpriority="high"></section>
 <div class="wrap">
 <section class="block" id="projects"><h2>Selected projects</h2><div class="grid">
 <article><svg class="art" viewBox="0 0 540 276" aria-hidden="true">
