@@ -12,6 +12,15 @@
 canvas{opacity:.5;z-index:0}
 @media(max-width:850px){.portrait{left:76%}}
 @media(max-width:700px){.portrait{left:50%;top:auto;bottom:32vw;transform:translate(-50%,50%);width:min(54vw,280px);border-width:5px}}
+.job{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#experience .row{padding:32px 0}
+#experience h2{margin-bottom:12px}
+#experience ul{max-width:80ch;margin:16px 0 0;padding-left:1.2em;color:#424f65}
+#experience li{padding-left:5px}
+#experience li+li{margin-top:10px}
+#experience li::marker{color:var(--blue)}
+#experience b{color:var(--ink)}
+@media(max-width:700px){.job{display:block}.job time{margin:3px 0 6px}#experience .row{padding:24px 0}}
 </style></head>
 <body id="home"><header class="wrap"><a class="logo" href="#home" aria-label="Travis Hoa home">TH<span>.</span></a><nav><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact" class="btn dark">Contact</a></nav></header>
 <main><section class="hero"><div class="wrap"><div class="intro">
@@ -37,9 +46,9 @@ canvas{opacity:.5;z-index:0}
 <rect x="124" y="111" width="292" height="60" rx="16" fill="#423ce2"/><g fill="none" stroke="white" stroke-width="3"><circle cx="155" cy="139" r="10"/><path d="M162 146l8 8"/></g><text x="185" y="148" font-size="19" fill="white">Search documents</text><path fill="white" d="M383 120Q385 139 402 141Q385 143 383 161Q381 143 364 141Q381 139 383 120"/></g></svg>
 <h3>Document search with AI</h3><p>I built a search tool that answers questions about PDFs and CSVs and shows the source material behind each answer.</p><div class="tech">Python · LangChain · FAISS</div><details><summary>Project details</summary><p>For this graduate project, I indexed document passages in FAISS and used LangChain to supply relevant passages to the language model. I kept source metadata with each passage so I could check the model’s answers against the original files.</p></details></article></div></section>
 <section class="block" id="experience"><h2>Experience</h2>
-<div class="row"><div><h3>China Merchants Bank</h3><strong>Software Engineer</strong><p>I cut processing time by 30% by automating reporting workflows with Python, SQL, and AWS. I also migrated employee portal pages from JSP to FreeMarker and helped maintain 99.9% uptime.</p></div><time>Jan 2024 – Jan 2025</time></div>
-<div class="row"><div><h3>Paramount Healthcare</h3><strong>Software Engineer Co-op</strong><p>I built Java services and tested AWS integrations between healthcare applications. When records disagreed, I traced them across APIs and worked with QA to verify fixes before release.</p></div><time>Jun 2021 – Aug 2023</time></div>
-<div class="row"><div><h3>Binghamton University</h3><strong>Teaching Assistant</strong><p>I mentored 10+ students and guided a SQL and BigQuery project, teaching students how to check their queries against source data.</p></div><time>Feb 2022 – May 2022</time></div></section>
+<div class="row"><div><div class="job"><h3>China Merchants Bank</h3><time>Jan 2024 – Jan 2025</time></div><strong>Software Engineer</strong><ul><li>Automated recurring reporting tasks with Python, SQL, and AWS, cutting data processing time by <b>30%</b> while maintaining reporting accuracy.</li><li>Migrated employee portal pages from JSP to FreeMarker in a Java and Spring Boot application. Tested the updated pages against the original behavior and resolved issues during the migration.</li><li>Traced discrepancies in reports back to source records and worked with other teams to resolve production issues, helping maintain <b>99.9% application uptime</b>.</li></ul></div></div>
+<div class="row"><div><div class="job"><h3>Paramount Healthcare</h3><time>Jun 2021 – Aug 2023</time></div><strong>Software Engineer Co-op</strong><ul><li>Built Java backend services and AWS integrations to exchange data between healthcare applications.</li><li>Tested API responses and compared records across applications to identify where data first diverged.</li><li>Worked with developers and QA engineers to investigate integration defects, then retested affected workflows before release.</li></ul></div></div>
+<div class="row"><div><div class="job"><h3>Binghamton University</h3><time>Feb 2022 – May 2022</time></div><strong>Teaching Assistant</strong><ul><li>Mentored <b>10+ students</b> on a data pipeline project using SQL and Google BigQuery.</li><li>Walked students through the logic behind their queries and showed them how to compare results with source records to check the accuracy of the pipeline.</li></ul></div></div></section>
 <section class="block" id="education"><h2>Education</h2>
 <div class="row"><div><h3>Northeastern University</h3><p>M.S. in Data Science · GPA 4.0/4.0</p></div><time>Expected May 2027</time></div>
 <div class="row"><div><h3>Binghamton University</h3><p>B.S. in Computer Science</p></div></div></section>
